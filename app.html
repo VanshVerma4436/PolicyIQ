@@ -68,13 +68,23 @@
             <p class="text-base sm:text-lg text-gray-600 mt-2">Intelligent Document Analysis with a Modern Twist.</p>
         </header>
 
+        <!-- API Key Input Section -->
+        <div id="apiKeySection" class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 mb-6 hidden opacity-0">
+            <h2 class="text-2xl font-semibold mb-3 text-gray-800">Enter Your Gemini API Key</h2>
+            <p class="text-gray-600 mb-4">Get your free key from <a href="https://aistudio.google.com/app/apikey" target="_blank" class="text-blue-600 hover:underline">Google AI Studio</a>. Your key will be saved in your browser for future visits.</p>
+            <input type="password" id="apiKey" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition-shadow" placeholder="Paste your Gemini API Key here" autocomplete="current-password">
+            <button id="saveApiKey" class="mt-4 w-full bg-blue-600 text-white py-3 rounded-lg font-semibold hover:bg-blue-700 transition-all transform hover:scale-105">Save Key & Proceed</button>
+            <p id="apiKeyError" class="text-red-500 text-sm mt-2"></p>
+        </div>
+
         <!-- Main App Body -->
-        <main id="appBody" class="space-y-6">
+        <main id="appBody" class="hidden space-y-6">
             
             <!-- Document Upload Section -->
             <div id="uploadSection" class="bg-white p-6 rounded-xl shadow-lg border border-gray-200 opacity-0">
                 <div class="flex justify-between items-center mb-3">
                     <h2 class="text-xl sm:text-2xl font-semibold text-gray-800">Upload Your Document</h2>
+                    <button id="resetApiKey" class="text-sm text-gray-500 hover:text-red-600 hover:underline">Reset API Key</button>
                 </div>
                 <input type="file" id="pdfFile" accept=".pdf" class="w-full text-sm text-gray-500
                     file:mr-4 file:py-2 file:px-4
@@ -111,11 +121,16 @@
     <script type="module">
         // --- DOM Element References ---
         const allSections = {
+            apiKey: document.getElementById('apiKeySection'),
             appBody: document.getElementById('appBody'),
             upload: document.getElementById('uploadSection'),
             insights: document.getElementById('insightsSection'),
             qa: document.getElementById('qaSection'),
         };
+        const apiKeyInput = document.getElementById('apiKey');
+        const saveApiKeyButton = document.getElementById('saveApiKey');
+        const resetApiKeyButton = document.getElementById('resetApiKey');
+        const apiKeyError = document.getElementById('apiKeyError');
         const pdfFileInput = document.getElementById('pdfFile');
         const statusDiv = document.getElementById('status');
         const questionInput = document.getElementById('question');
@@ -124,9 +139,7 @@
         const generateInsightsButton = document.getElementById('generateInsightsButton');
         const insightsContent = document.getElementById('insightsContent');
         
-        // --- Pre-configured API Key ---
-        const GEMINI_API_KEY = 'AIzaSyDH-bGzqvc3QSVI_vEKmptnahW9hFM5f14';
-        
+        let GEMINI_API_KEY = '';
         let fullDocumentText = '';
         let documentChunks = [];
         let documentEmbeddings = null;
@@ -143,7 +156,6 @@
             } else {
                 element.classList.remove('animate-fadeInUp');
                 element.style.opacity = 0;
-                // Use a timeout to ensure the fade-out animation completes before hiding
                 setTimeout(() => {
                     element.classList.add('hidden');
                 }, 500);
@@ -152,11 +164,44 @@
 
         // --- App Initialization ---
         function initializeApp() {
-            animateElement(allSections.upload);
-            statusDiv.textContent = 'Please upload a PDF to begin.';
+            const savedKey = localStorage.getItem('geminiApiKey');
+            if (savedKey) {
+                GEMINI_API_KEY = savedKey;
+                allSections.apiKey.classList.add('hidden');
+                allSections.appBody.classList.remove('hidden');
+                animateElement(allSections.upload);
+                statusDiv.textContent = 'API Key loaded. Please upload a PDF to begin.';
+            } else {
+                animateElement(allSections.apiKey);
+            }
         }
 
         // --- Core Logic ---
+        saveApiKeyButton.addEventListener('click', () => {
+            const key = apiKeyInput.value.trim();
+            apiKeyError.textContent = '';
+            if (key) {
+                GEMINI_API_KEY = key;
+                localStorage.setItem('geminiApiKey', key);
+                animateElement(allSections.apiKey, false);
+                allSections.appBody.classList.remove('hidden');
+                animateElement(allSections.upload);
+                statusDiv.textContent = 'API Key saved. Please upload a PDF to begin.';
+            } else {
+                apiKeyError.textContent = 'Please enter a valid Gemini API Key.';
+            }
+        });
+
+        resetApiKeyButton.addEventListener('click', () => {
+            localStorage.removeItem('geminiApiKey');
+            GEMINI_API_KEY = '';
+            animateElement(allSections.appBody, false);
+            setTimeout(() => {
+                allSections.appBody.classList.add('hidden');
+                animateElement(allSections.apiKey);
+            }, 500);
+        });
+
         pdfFileInput.addEventListener('change', async (event) => {
             const file = event.target.files[0];
             if (!file) return;
@@ -206,8 +251,7 @@
                 const rawAnswer = await generateAnswer(query, context);
                 const formattedAnswer = formatAnswer(rawAnswer);
                 updateAnswer(formattedAnswer, false);
-            } catch (error)
-                {
+            } catch (error) {
                 console.error("Error asking question:", error);
                 updateAnswer(`An error occurred: ${error.message}`, false);
             }
