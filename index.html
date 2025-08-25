@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PolicyIQ ✨ - AI-Powered Document Analysis</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        @import url('https://rsms.me/inter/inter.css');
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fadeInUp {
+            animation: fadeInUp 0.6s ease-out forwards;
+        }
+        .feature-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .gradient-text {
+            background: linear-gradient(to right, #4f46e5, #1d4ed8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        /* Typing animation styles */
+        .typing-cursor {
+            display: inline-block;
+            width: 8px;
+            height: 1.2em;
+            background-color: #3b82f6;
+            animation: blink 0.7s infinite;
+            margin-left: 2px;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Header -->
+    <header class="bg-white/80 backdrop-blur-sm sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-2xl font-bold text-gray-900">PolicyIQ ✨</h1>
+            <a href="app.html" class="bg-blue-600 text-white py-2 px-5 rounded-lg font-semibold hover:bg-blue-700 transition-colors">Launch App</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="text-center py-20 px-6 bg-white">
+        <div class="container mx-auto max-w-4xl">
+            <h2 class="text-4xl md:text-6xl font-extrabold text-gray-900 animate-fadeInUp"><span class="gradient-text">Stop Searching, Start Understanding.</span></h2>
+            <p class="mt-4 text-lg md:text-xl text-gray-600 animate-fadeInUp" style="animation-delay: 0.2s;">PolicyIQ transforms your dense policy documents into interactive oracles. Ask questions in plain English and get instant, accurate answers.</p>
+            
+            <!-- UNIQUE FEATURE: Interactive Demo -->
+            <div class="mt-10 bg-gray-100 border border-gray-200 rounded-xl p-6 text-left shadow-lg animate-fadeInUp" style="animation-delay: 0.4s;">
+                <p class="font-semibold text-gray-700 mb-2">Try a live demo:</p>
+                <div class="bg-white p-2 rounded-lg flex gap-2 items-center">
+                    <input type="text" id="demoQuestion" class="w-full bg-transparent focus:outline-none" readonly>
+                    <button id="demoAskButton" class="bg-green-600 text-white py-2 px-5 rounded-lg font-semibold hover:bg-green-700 transition-colors flex-shrink-0">Ask</button>
+                </div>
+                <div id="demoAnswer" class="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-lg hidden min-h-[100px]"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Problem vs. Solution Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto max-w-5xl grid md:grid-cols-2 gap-12 items-center">
+            <div class="animate-fadeInUp" style="animation-delay: 0.2s;">
+                <h3 class="text-3xl font-bold text-red-600">The Problem</h3>
+                <p class="mt-4 text-lg text-gray-600">Policy documents are dense, complex, and filled with jargon. Finding a specific answer means manually scanning hundreds of pages, wasting valuable time and leading to costly errors.</p>
+                <ul class="mt-4 space-y-2 text-gray-700">
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Keyword searches fail to understand context.</span></li>
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Hours are wasted searching for information.</span></li>
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-red-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12H9m12 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Critical information is easily missed.</span></li>
+                </ul>
+            </div>
+            <div class="animate-fadeInUp" style="animation-delay: 0.4s;">
+                <h3 class="text-3xl font-bold text-green-600">The Solution</h3>
+                <p class="mt-4 text-lg text-gray-600">PolicyIQ uses AI to read and understand your documents for you. It provides an intelligent, conversational interface to your most critical knowledge.</p>
+                 <ul class="mt-4 space-y-2 text-gray-700">
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Get instant, context-aware answers.</span></li>
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg><span>Save time and increase productivity.</span></li>
+                    <li class="flex items-start"><svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-500 mr-2 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg><span>Ensure accuracy with source citations.</span></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="py-20 px-6 bg-white">
+        <div class="container mx-auto max-w-5xl">
+            <div class="text-center mb-12">
+                <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Empower Every Department</h3>
+                <p class="mt-2 text-gray-600">From HR to legal, give your teams the power of instant knowledge.</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="bg-gray-50 p-6 rounded-lg feature-card text-center">
+                    <h4 class="font-bold text-lg">HR Departments</h4>
+                    <p class="mt-2 text-gray-600">Instant answers on leaves, benefits, and notice periods.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg feature-card text-center">
+                    <h4 class="font-bold text-lg">Insurance</h4>
+                    <p class="mt-2 text-gray-600">Customers can query policy terms without reading lengthy documents.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg feature-card text-center">
+                    <h4 class="font-bold text-lg">Government</h4>
+                    <p class="mt-2 text-gray-600">Citizens can easily understand schemes and policies.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg feature-card text-center">
+                    <h4 class="font-bold text-lg">Legal & Compliance</h4>
+                    <p class="mt-2 text-gray-600">Quick access to specific clauses in laws and regulations.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Testimonials Section -->
+    <section class="py-20 px-6">
+        <div class="container mx-auto max-w-4xl text-center">
+            <h3 class="text-3xl md:text-4xl font-bold text-gray-900">Trusted by Professionals</h3>
+            <div class="mt-10 grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-gray-600">"PolicyIQ has saved our HR team countless hours. What used to take a half-hour of searching now takes seconds. It's a game-changer."</p>
+                    <p class="mt-4 font-semibold">- V.K Verma, HR Director</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-md">
+                    <p class="text-gray-600">"As a compliance officer, accuracy is everything. PolicyIQ gives me precise answers with source links, which is invaluable for my reports."</p>
+                    <p class="mt-4 font-semibold">- Shivaya Singh Oberoi, Compliance Officer</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 px-6">
+        <div class="container mx-auto text-center">
+            <p>&copy; 2025 PolicyIQ. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        const demoAskButton = document.getElementById('demoAskButton');
+        const demoAnswerDiv = document.getElementById('demoAnswer');
+        const demoQuestionInput = document.getElementById('demoQuestion');
+
+        const demoData = [
+            {
+                question: "What is the policy on remote work?",
+                answer: `<p><strong class="font-semibold text-gray-900">Key Takeaway:</strong> Eligible employees may work remotely up to two days per week with manager approval.</p><p class="mt-2 text-sm text-gray-600">(Source: Employee_Handbook.pdf, Page 15, Section 6.1)</p>`
+            },
+            {
+                question: "What is the notice period for resignation?",
+                answer: `<p><strong class="font-semibold text-gray-900">Key Takeaway:</strong> Employees must serve a 30-day notice period before resignation.</p><p class="mt-2 text-sm text-gray-600">(Source: HR_Policy.pdf, Page 12, Section 4.2)</p>`
+            },
+            {
+                question: "How are travel expenses reimbursed?",
+                answer: `<p><strong class="font-semibold text-gray-900">Key Takeaway:</strong> Expenses must be submitted through the online portal with receipts within 15 days of travel completion.</p><p class="mt-2 text-sm text-gray-600">(Source: Travel_Policy.pdf, Page 8, Section 3.5)</p>`
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let isTyping = false;
+
+        function typeWriter(element, text, onComplete) {
+            isTyping = true;
+            let i = 0;
+            element.innerHTML = '';
+            const cursor = '<span class="typing-cursor"></span>';
+            element.innerHTML = cursor;
+
+            const typingInterval = setInterval(() => {
+                if (i < text.length) {
+                    element.innerHTML = text.substring(0, i + 1) + cursor;
+                    i++;
+                } else {
+                    clearInterval(typingInterval);
+                    element.innerHTML = text; // Remove cursor at the end
+                    isTyping = false;
+                    if (onComplete) onComplete();
+                }
+            }, 20); // Adjust typing speed here
+        }
+
+        function cycleQuestion() {
+            if (isTyping) return;
+            currentQuestionIndex = (currentQuestionIndex + 1) % demoData.length;
+            demoQuestionInput.value = demoData[currentQuestionIndex].question;
+        }
+        
+        demoAskButton.addEventListener('click', () => {
+            if (isTyping) return;
+            demoAskButton.disabled = true;
+            demoAnswerDiv.classList.remove('hidden');
+            const data = demoData[currentQuestionIndex];
+            typeWriter(demoAnswerDiv, data.answer, () => {
+                demoAskButton.disabled = false;
+            });
+        });
+
+        // Start the demo
+        demoQuestionInput.value = demoData[0].question;
+        setInterval(cycleQuestion, 4000); // Cycle through questions every 4 seconds
+
+    </script>
+
+</body>
+</html>
